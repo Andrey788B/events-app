@@ -4,9 +4,19 @@ import { CreateEventSchema } from "@/shared/api";
 
 type CreateEventFormProps = {
   onSubmit: (data: CreateEventSchema) => void;
+  defaultValues?: Partial<CreateEventSchema>;
+  submitText?: string;
+  cancelText?: string;
+  onCancel?: () => void;
 };
 
-export const CreateEventForm = ({ onSubmit }: CreateEventFormProps) => {
+export const CreateEventForm = ({
+  onSubmit,
+  defaultValues,
+  submitText = "Создать",
+  cancelText = "Отмена",
+  onCancel,
+}: CreateEventFormProps) => {
   const {
     register,
     handleSubmit,
@@ -14,6 +24,7 @@ export const CreateEventForm = ({ onSubmit }: CreateEventFormProps) => {
   } = useForm<CreateEventSchema>({
     resolver: zodResolver(CreateEventSchema),
     mode: "onChange",
+    defaultValues,
   });
 
   return (
@@ -106,14 +117,15 @@ export const CreateEventForm = ({ onSubmit }: CreateEventFormProps) => {
         <button
           type="button"
           className="text-sm font-semibold leading-6 text-gray-900"
+          onClick={onCancel}
         >
-          Отмена
+          {cancelText}
         </button>
         <button
           type="submit"
           className="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
         >
-          Создать
+          {submitText}
         </button>
       </div>
     </form>

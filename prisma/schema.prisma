@@ -11,14 +11,15 @@ datasource db {
 }
 
 model User {
-  id Int @id @default(autoincrement())
-
+  id       String @id @default(cuid())
   name     String
   email    String @unique
   password String
 
-  events         Event[]
-  participations Participation[]
+  events  Event[]         @relation("UserEvents")
+  members Participation[]
+
+  createdAt DateTime @default(now())
 }
 
 model Event {
@@ -30,13 +31,14 @@ model Event {
   description String?
   date        DateTime
 
-  authorId       Int
-  author         User            @relation(fields: [authorId], references: [id])
+  authorId String
+  author   User   @relation("UserEvents", fields: [authorId], references: [id])
+
   participations Participation[]
 }
 
 model Participation {
-  userId  Int
+  userId  String
   eventId Int
 
   user  User  @relation(fields: [userId], references: [id])
